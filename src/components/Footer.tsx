@@ -73,8 +73,8 @@ export default function Footer() {
                    )}
                 </div>
                 <div className="flex items-center gap-4 text-on-surface-variant">
-                   <a href="https://www.facebook.com/share/17oA4Peihv/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" className="hover:text-primary transition-colors"><Facebook className="w-5 h-5" /></a>
-                   <a href="https://www.instagram.com/getsocialio?igsh=MTZ2Y21ucDN1dmRvdg==" target="_blank" rel="noopener noreferrer" className="hover:text-primary transition-colors"><Instagram className="w-5 h-5" /></a>
+                   <a href="https://www.facebook.com/share/17oA4Peihv/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" aria-label="Socialio on Facebook" className="hover:text-primary transition-colors"><Facebook className="w-5 h-5" /></a>
+                   <a href="https://www.instagram.com/getsocialio?igsh=MTZ2Y21ucDN1dmRvdg==" target="_blank" rel="noopener noreferrer" aria-label="Socialio on Instagram" className="hover:text-primary transition-colors"><Instagram className="w-5 h-5" /></a>
                 </div>
             </div>
 
@@ -106,7 +106,7 @@ export default function Footer() {
                 <ul className="space-y-4 font-sans text-sm">
                     <li><Link to="/about" className="text-on-surface-variant hover:text-white transition-colors">About Us</Link></li>
                     <li><Link to="/industries" className="text-on-surface-variant hover:text-white transition-colors">Industries We Serve</Link></li>
-                    <li><Link to="/reviews" className="text-on-surface-variant hover:text-white transition-colors flex items-center gap-2">Client Reviews <span className="px-1.5 py-0.5 bg-primary/10 text-primary text-[10px] rounded animate-pulse">New</span></Link></li>
+                    <li><Link to="/reviews" className="text-on-surface-variant hover:text-white transition-colors flex items-center gap-2">Client Reviews <span className="px-1.5 py-0.5 bg-primary/10 text-primary-hover text-[10px] font-semibold rounded">New</span></Link></li>
                     <li><Link to="/case-studies" className="text-on-surface-variant hover:text-white transition-colors">Case Studies</Link></li>
                     <li><Link to="/examples" className="text-on-surface-variant hover:text-white transition-colors">Our Work Gallery</Link></li>
                     <li><Link to="/compare" className="text-on-surface-variant hover:text-white transition-colors">Compare</Link></li>

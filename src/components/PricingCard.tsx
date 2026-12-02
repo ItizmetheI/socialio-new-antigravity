@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import { ShoppingCart } from "lucide-react";
 import { useCart } from "../context/CartContext";
+import PlanTiers from "./PlanTiers";
 
 export default function PricingCard({ service }: React.PropsWithChildren<{ service: any }>) {
   const [activeStep, setActiveStep] = useState(0);
@@ -41,13 +42,16 @@ export default function PricingCard({ service }: React.PropsWithChildren<{ servi
             </span>
             <span className="type-level-2 text-white text-3xl">
               ${service.sliderSteps[activeStep].price}
-              <span className="text-sm font-normal text-white/50">/mo</span>
+              <span className="text-sm font-normal text-white/60">/mo</span>
             </span>
           </div>
 
+          <PlanTiers title={service.title} steps={service.sliderSteps} />
           {service.sliderSteps.length > 1 && (
             <input
               type="range"
+              aria-label={`${service.title} plan size`}
+              aria-valuetext={`${service.sliderSteps[activeStep].label}, $${service.sliderSteps[activeStep].price} per month`}
               min={0}
               max={service.sliderSteps.length - 1}
               step={1}

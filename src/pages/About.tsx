@@ -81,7 +81,7 @@ export default function About() {
           <div className="absolute bottom-10 left-10 flex gap-6">
             <div className="bg-black/60 backdrop-blur-md px-6 py-4 rounded-2xl border border-[#ffffff1a] flex flex-col">
                <span className="hero-display text-3xl font-bold text-[#fff] mb-1">HQ</span>
-               <span className="font-mono text-xs text-primary uppercase tracking-widest">New York City</span>
+               <span className="font-mono text-xs text-primary uppercase tracking-widest">Bensalem, PA</span>
             </div>
             <div className="bg-black/60 backdrop-blur-md px-6 py-4 rounded-2xl border border-[#ffffff1a] flex flex-col hidden sm:flex">
                <span className="hero-display text-3xl font-bold text-[#fff] mb-1">Remote</span>

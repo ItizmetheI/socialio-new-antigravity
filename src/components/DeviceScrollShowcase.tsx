@@ -161,7 +161,7 @@ function ReelOverlay({ dark }: { dark?: boolean }) {
       <div className={`absolute right-4 bottom-24 flex flex-col gap-5 items-center ${color} z-20`}>
         <div className="flex flex-col items-center gap-1">
           <Magnetic strength={0.3}>
-            <button onClick={handleLike} className="p-2 hover:scale-110 transition-transform cursor-pointer">
+            <button onClick={handleLike} aria-label={isLiked ? "Unlike" : "Like"} aria-pressed={isLiked} className="p-2 hover:scale-110 transition-transform cursor-pointer">
               <Heart className="w-7 h-7" strokeWidth={1.5} fill={isLiked ? "currentColor" : "none"} />
             </button>
           </Magnetic>
@@ -169,19 +169,19 @@ function ReelOverlay({ dark }: { dark?: boolean }) {
         </div>
         <div className="flex flex-col items-center gap-1">
           <Magnetic strength={0.3}>
-            <button className="p-2 hover:scale-110 transition-transform cursor-pointer">
+            <button aria-label="Comments" className="p-2 hover:scale-110 transition-transform cursor-pointer">
               <MessageCircle className="w-7 h-7" strokeWidth={1.5} />
             </button>
           </Magnetic>
           <span className="text-[10px] font-bold">42</span>
         </div>
         <Magnetic strength={0.3}>
-          <button className="p-2 hover:scale-110 transition-transform cursor-pointer mt-2">
+          <button aria-label="Share" className="p-2 hover:scale-110 transition-transform cursor-pointer mt-2">
             <Share2 className="w-7 h-7" strokeWidth={1.5} />
           </button>
         </Magnetic>
         <Magnetic strength={0.3}>
-          <button className="p-2 hover:scale-110 transition-transform cursor-pointer">
+          <button aria-label="Save" className="p-2 hover:scale-110 transition-transform cursor-pointer">
             <Bookmark className="w-7 h-7" strokeWidth={1.5} />
           </button>
         </Magnetic>

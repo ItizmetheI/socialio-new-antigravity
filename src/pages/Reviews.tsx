@@ -228,7 +228,7 @@ export default function Reviews() {
                   <div className="flex items-center gap-1 text-[10px] text-primary bg-primary/10 px-2 py-0.5 rounded font-mono uppercase tracking-widest">
                     <ShieldCheck className="w-3 h-3" /> Verified
                   </div>
-                  <div className="text-[10px] text-on-surface-variant opacity-70">via {review.platform}</div>
+                  <div className="text-[10px] text-on-surface-variant">via {review.platform}</div>
                 </div>
               )}
             </div>

@@ -101,6 +101,7 @@ export default function CustomPlayer({ url, playing: defaultPlaying = false, mut
           <div className="w-0 overflow-hidden group-hover/volume:w-16 transition-all duration-300 ease-in-out opacity-0 group-hover/volume:opacity-100 flex items-center">
              <input
                type="range"
+               aria-label="Volume"
                min={0}
                max={1}
                step="any"

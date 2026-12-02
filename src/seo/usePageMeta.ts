@@ -21,7 +21,7 @@ export function usePageMeta() {
     const m = pageMeta(pathname);
     document.title = m.title;
     setMeta("name", "description", m.description);
-    setMeta("name", "robots", m.noindex ? "noindex, nofollow" : "index, follow");
+    setMeta("name", "robots", m.noindex ? "noindex, nofollow" : "index, follow, max-image-preview:large, max-snippet:-1");
     setMeta("property", "og:title", m.title);
     setMeta("property", "og:description", m.description);
     setMeta("property", "og:url", m.canonical);

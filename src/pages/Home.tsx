@@ -8,6 +8,7 @@ import Magnetic from "../components/Magnetic";
 import DeviceScrollShowcase from "../components/DeviceScrollShowcase";
 import HeroScrollWord from "../components/HeroScrollWord";
 import AnalyticsShowcase from "../components/AnalyticsShowcase";
+import { HOME_FAQS as FAQS } from "../data/faqs";
 
 // recharts is the heaviest dependency on this page and this chart sits well
 // below the fold — split it out so it never delays first paint.
@@ -46,7 +47,6 @@ function Counter({ start, end, duration, suffix = "", inView = false }: { start:
   const val = useAnimatedCounter(start, end, duration, suffix, inView);
   return <>{val}</>;
 }
-
 
 interface PortfolioItemData {
   id: string;
@@ -109,24 +109,13 @@ function PortfolioTile({ item, className = "" }: { item: PortfolioItemData; clas
       <div className="flex justify-between items-start px-2">
         <div>
           <h3 className="text-base font-bold text-white mb-1">{item.title}</h3>
-          <p className="text-xs text-white/50 uppercase tracking-wide font-bold">{item.meta}</p>
+          <p className="text-xs text-white/60 uppercase tracking-wide font-bold">{item.meta}</p>
         </div>
         {item.stat && <div className="text-xs font-bold text-primary mt-1 px-3 py-1 bg-primary/10 rounded-full whitespace-nowrap">{item.stat}</div>}
       </div>
     </div>
   );
 }
-
-const FAQS = [
-  { question: "How fast will I receive my content?", answer: "Most orders are delivered within 3 to 5 business days. Short-form video and UGC orders may take slightly longer depending on creator availability, but we always communicate timelines upfront." },
-  { question: "Do I need to sign a long-term contract?", answer: "No. All plans are month-to-month. You can pause or cancel anytime with no penalties and no awkward conversations." },
-  { question: "What do you need from me to get started?", answer: "After subscribing, you'll fill out a short onboarding questionnaire covering your brand voice, target audience, and content preferences. That's it — we handle the rest." },
-  { question: "Can I request revisions?", answer: "Yes. Anything that doesn't match the brief you approved, we fix, with no limit on rounds. A new idea or a changed brief counts as a new request." },
-  { question: "Do you manage my social media accounts?", answer: "Social Media Posts plans include scheduled posting — we can post for you once you grant access, or hand over ready-to-post files. Every other service is delivered as finished files to your dashboard." },
-  { question: "How does the money-back guarantee work?", answer: "On your first order, if you're not satisfied with your first batch of content, tell us within 14 days of delivery and we'll refund that first payment in full. No hoops." },
-  { question: "Can I buy multiple services at once?", answer: "Absolutely. Many clients stack services — for example, Social Media Posts paired with Short-Form Videos. Add multiple items to your cart and check out in one go." },
-  { question: "What industries do you work with?", answer: "We've produced content for e-commerce brands, SaaS companies, local businesses, health and wellness brands, creators, and agencies. If you sell something, we can create content for it." }
-];
 
 export default function Home() {
   const statsRef = useRef<HTMLElement>(null);
@@ -188,7 +177,7 @@ export default function Home() {
 
                   <div className="flex flex-col sm:flex-row items-start sm:items-center gap-6 mt-auto pt-8 border-t border-white/10 relative z-10">
                     <div className="text-left flex items-baseline gap-3">
-                      <span className="type-level-4 text-white/50">Starting at</span>
+                      <span className="type-level-4 text-white/60">Starting at</span>
                       <div className="hero-display font-bold text-3xl text-white">${service.sliderSteps[0].price}</div>
                     </div>
                     <Link to={`/service/${service.id}`} className="sm:ml-auto px-8 py-4 bg-primary text-background hover:bg-white transition-colors duration-300 rounded-xl font-bold text-sm flex justify-center items-center gap-2">
@@ -202,12 +191,10 @@ export default function Home() {
         </div>
       </section>
 
-
-
       {/* Trusted By Marquee - Clean Minimal */}
       <section className="py-16 bg-surface-container border-y border-white/5">
         <div className="max-w-7xl mx-auto px-6 mb-8 text-center md:text-left">
-           <p className="text-xs uppercase tracking-[0.1em] text-white/50 font-semibold">Trusted by scaling companies</p>
+           <p className="text-xs uppercase tracking-[0.1em] text-white/60 font-semibold">Trusted by scaling companies</p>
         </div>
         <div className="overflow-hidden relative">
             <div className="flex gap-16 md:gap-32 items-center px-6 grayscale opacity-40 hover:grayscale-0 hover:opacity-100 transition-all duration-700 marquee-track whitespace-nowrap">
@@ -320,10 +307,10 @@ export default function Home() {
 
           {/* Filter Tabs - Left Aligned */}
           <div className="flex flex-wrap justify-start gap-4 mb-16">
-            <button onClick={() => setActivePortfolioTab("Featured")} className={`px-4 py-2 font-bold text-[10px] uppercase tracking-widest border-b-2 transition-all duration-300 ${activePortfolioTab === 'Featured' ? 'border-primary text-white' : 'border-transparent text-white/40 hover:text-white'}`}>Featured</button>
-            <button onClick={() => setActivePortfolioTab("Social Posts")} className={`px-4 py-2 font-bold text-[10px] uppercase tracking-widest border-b-2 transition-all duration-300 ${activePortfolioTab === 'Social Posts' ? 'border-primary text-white' : 'border-transparent text-white/40 hover:text-white'}`}>Social Posts</button>
-            <button onClick={() => setActivePortfolioTab("Short-Form")} className={`px-4 py-2 font-bold text-[10px] uppercase tracking-widest border-b-2 transition-all duration-300 ${activePortfolioTab === 'Short-Form' ? 'border-primary text-white' : 'border-transparent text-white/40 hover:text-white'}`}>Short-Form</button>
-            <button onClick={() => setActivePortfolioTab("UGC")} className={`px-4 py-2 font-bold text-[10px] uppercase tracking-widest border-b-2 transition-all duration-300 ${activePortfolioTab === 'UGC' ? 'border-primary text-white' : 'border-transparent text-white/40 hover:text-white'}`}>UGC</button>
+            <button onClick={() => setActivePortfolioTab("Featured")} className={`px-4 py-2 font-bold text-[10px] uppercase tracking-widest border-b-2 transition-all duration-300 ${activePortfolioTab === 'Featured' ? 'border-primary text-white' : 'border-transparent text-white/60 hover:text-white'}`}>Featured</button>
+            <button onClick={() => setActivePortfolioTab("Social Posts")} className={`px-4 py-2 font-bold text-[10px] uppercase tracking-widest border-b-2 transition-all duration-300 ${activePortfolioTab === 'Social Posts' ? 'border-primary text-white' : 'border-transparent text-white/60 hover:text-white'}`}>Social Posts</button>
+            <button onClick={() => setActivePortfolioTab("Short-Form")} className={`px-4 py-2 font-bold text-[10px] uppercase tracking-widest border-b-2 transition-all duration-300 ${activePortfolioTab === 'Short-Form' ? 'border-primary text-white' : 'border-transparent text-white/60 hover:text-white'}`}>Short-Form</button>
+            <button onClick={() => setActivePortfolioTab("UGC")} className={`px-4 py-2 font-bold text-[10px] uppercase tracking-widest border-b-2 transition-all duration-300 ${activePortfolioTab === 'UGC' ? 'border-primary text-white' : 'border-transparent text-white/60 hover:text-white'}`}>UGC</button>
           </div>
 
           {/* Work Grid — same gradient-tile language as the hero feed, not stock photos standing in for client work */}
@@ -398,7 +385,7 @@ export default function Home() {
             </div>
           </div>
             
-            <div className="mt-16 flex items-center justify-center gap-8 md:gap-16 flex-wrap text-center opacity-80">
+            <div className="mt-16 flex items-center justify-center gap-8 md:gap-16 flex-wrap text-center">
               <div className="font-sans">
                  <div className="font-bold text-3xl text-white mb-1">200+</div>
                  <div className="text-sm text-on-surface-variant font-medium">5-Star Reviews</div>
@@ -442,7 +429,7 @@ export default function Home() {
                   <div className="absolute bottom-8 left-8 w-8 h-8 border-b-2 border-l-2 border-white/10 rounded-bl-lg"></div>
                   <div className="absolute bottom-8 right-8 w-8 h-8 border-b-2 border-r-2 border-white/10 rounded-br-lg"></div>
                   
-                  <span className="font-mono text-[10px] uppercase tracking-[0.15em] text-white/50 mb-2">Money back guaranteed</span>
+                  <span className="font-mono text-[10px] uppercase tracking-[0.15em] text-white/60 mb-2">Money back guaranteed</span>
                   <span className="text-9xl hero-display font-bold text-white tracking-tighter drop-shadow-2xl">
                     <Counter start={0} end={14} duration={1200} inView={isGuaranteeInView} />
                   </span>

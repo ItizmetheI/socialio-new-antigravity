@@ -28,6 +28,38 @@
   to = "/sitemap.xml"
   status = 301
 
+# Dashboards, sign-in and checkout load from an empty shell: index.html now
+# carries the home page's pre-rendered text, which would flash before the
+# dashboard starts.
+[[redirects]]
+  from = "/app"
+  to = "/app-shell.html"
+  status = 200
+[[redirects]]
+  from = "/app/*"
+  to = "/app-shell.html"
+  status = 200
+[[redirects]]
+  from = "/ops"
+  to = "/app-shell.html"
+  status = 200
+[[redirects]]
+  from = "/ops/*"
+  to = "/app-shell.html"
+  status = 200
+[[redirects]]
+  from = "/checkout"
+  to = "/app-shell.html"
+  status = 200
+[[redirects]]
+  from = "/checkout/*"
+  to = "/app-shell.html"
+  status = 200
+[[redirects]]
+  from = "/set-password"
+  to = "/app-shell.html"
+  status = 200
+
 [[redirects]]
   from = "/*"
   to = "/index.html"

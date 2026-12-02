@@ -215,7 +215,7 @@ function DashboardRoutes() {
   );
 }
 
-function MarketingSite() {
+export function MarketingSite() {
   return (
     <>
       <ScrollToTop />

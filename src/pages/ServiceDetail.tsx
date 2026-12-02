@@ -5,15 +5,10 @@ import { useState, useRef } from "react";
 import { motion, useInView } from "motion/react";
 import { useCart } from "../context/CartContext";
 import CustomPlayer from "../components/CustomPlayer";
+import PlanTiers from "../components/PlanTiers";
+import { SERVICE_FAQS as faqs } from "../data/faqs";
 
 const VIDEO_SERVICE_IDS = ["short-form-videos", "ugc-content"];
-
-const faqs = [
-  { question: "How quickly will I receive my first delivery?", answer: "Within 3 to 5 business days of completing your onboarding brief." },
-  { question: "How many revisions do I get?", answer: "Unlimited revisions on anything that doesn't match the brief you approved. A brand-new idea or a changed brief counts as a new request." },
-  { question: "Can I upgrade or downgrade my volume?", answer: "Yes. You can change your tier at the start of any new billing cycle." },
-  { question: "Is there a contract?", answer: "No contracts. Cancel or pause anytime." },
-];
 
 export default function ServiceDetail() {
   const { id } = useParams<{ id: string }>();
@@ -65,7 +60,6 @@ export default function ServiceDetail() {
 
   return (
     <div className="min-h-screen bg-background relative overflow-hidden pt-32 pb-24 text-on-surface">
-
 
       <main className="max-w-7xl mx-auto px-6">
 
@@ -312,10 +306,13 @@ export default function ServiceDetail() {
                   </div>
                 </div>
 
+                <PlanTiers title={service.title} steps={service.sliderSteps} />
                 {maxStep > 0 && (
                   <>
                     <input
                       type="range"
+                      aria-label={`${service.title} plan size`}
+                      aria-valuetext={`${currentStepInfo.label}, $${currentStepInfo.price} per month`}
                       min={0}
                       max={maxStep}
                       step={1}
