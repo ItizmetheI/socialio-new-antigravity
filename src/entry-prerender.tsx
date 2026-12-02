@@ -8,7 +8,7 @@ import { MarketingSite } from "./App";
 import { AuthProvider } from "./lib/auth/AuthContext";
 import { CartProvider } from "./context/CartContext";
 
-export async function render(url: string): Promise<string> {
+async function renderOnce(url: string): Promise<string> {
   const { prelude } = await prerenderToNodeStream(
     <StaticRouter location={url}>
       <AuthProvider>
@@ -17,8 +17,22 @@ export async function render(url: string): Promise<string> {
         </CartProvider>
       </AuthProvider>
     </StaticRouter>,
+    // React moves large finished sections into hidden blocks shown by an
+    // inline script; keep everything in place instead.
+    { progressiveChunkSize: Number.MAX_SAFE_INTEGER },
   );
   const chunks: Buffer[] = [];
   for await (const chunk of prelude) chunks.push(Buffer.from(chunk));
   return Buffer.concat(chunks).toString("utf8");
+}
+
+export async function render(url: string): Promise<string> {
+  // The first pass loads the lazily-loaded page sections; on the second they
+  // are ready, so React writes the content in place. A single pass would park
+  // it in hidden blocks moved into view by inline scripts, which the site's
+  // Content-Security-Policy (script-src 'self') blocks.
+  await renderOnce(url);
+  const html = await renderOnce(url);
+  // Anything inline left over would be blocked by the CSP anyway.
+  return html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/g, "");
 }
