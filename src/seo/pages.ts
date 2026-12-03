@@ -31,7 +31,7 @@ const PAGES: Record<string, PageInfo> = {
     title: "Productized Growth Marketing for Ambitious Brands",
     description: `Social media posts, short-form video, UGC and SEO content as fixed-price monthly plans. No retainers, no contracts. Plans from $${lowestPlan}/month.`,
   },
-  "/services": { title: "Services", type: "CollectionPage", description: "Productized social media posts, short-form video, UGC, SEO blog content, backlinks and Instagram growth, priced simply and delivered fast." },
+  "/services": { title: "Services", type: "CollectionPage", description: "Productized social media posts, short-form video, UGC, Google Business Profile, SEO blogs, backlinks and Instagram growth, priced simply." },
   "/pricing": { title: "Pricing", type: "CollectionPage", description: "Simple, transparent monthly pricing for social media posts, short-form video, UGC, blogs and SEO. No long-term contracts, cancel anytime." },
   "/case-studies": { title: "Case Studies", type: "CollectionPage", description: "Real results from real clients: how Socialio's content systems drove measurable growth across SaaS, e-commerce and more." },
   "/about": { title: "About Us", type: "AboutPage", description: "Socialio productizes the marketing agency model. Meet the team behind the fast, fixed-price content engine for ambitious brands." },

@@ -1,6 +1,6 @@
 import { useParams, Link } from "react-router-dom";
-import { servicesData, addOnsData } from "../data/services";
-import { CheckCircle2, ChevronDown, ArrowLeft, ShoppingCart, ShieldCheck, Star, TrendingUp, Target, Zap, Users, LineChart } from "lucide-react";
+import { servicesData, addOnsData, FREE_CHECKUP } from "../data/services";
+import { CheckCircle2, ChevronDown, ArrowLeft, ShoppingCart, ShieldCheck, Star, ArrowRight, TrendingUp, Target, Zap, Users, LineChart } from "lucide-react";
 import { useState, useRef } from "react";
 import { motion, useInView } from "motion/react";
 import { useCart } from "../context/CartContext";
@@ -13,6 +13,9 @@ const VIDEO_SERVICE_IDS = ["short-form-videos", "ugc-content"];
 export default function ServiceDetail() {
   const { id } = useParams<{ id: string }>();
   const service = servicesData.find((s) => s.id === id);
+  // Google plan's call to action is the free profile check-up (owner's GBP brief).
+  const isGoogle = id === "google-business-profile";
+  const callLink = isGoogle ? FREE_CHECKUP.path : "/contact";
   const [activeStep, setActiveStep] = useState(0);
   const [openFaq, setOpenFaq] = useState<number | null>(null);
   const { addToCart, setIsCartOpen } = useCart();
@@ -81,6 +84,44 @@ export default function ServiceDetail() {
               <div className="font-mono text-xs text-primary uppercase tracking-widest font-bold mb-4">{service.category}</div>
               <h1 className="hero-display text-5xl md:text-6xl lg:text-7xl font-bold tracking-tighter mb-6 text-white leading-tight">{service.title}</h1>
               <p className="font-sans text-xl text-on-surface-variant leading-relaxed max-w-2xl">{service.longDescription}</p>
+              {isGoogle && (
+                // Free check-up: shows what the audit actually looks like
+                // instead of a loud promo box.
+                <div className="mt-10 max-w-2xl grid sm:grid-cols-2 gap-8 items-center border-t border-white/10 pt-10">
+                  <div>
+                    <div className="font-mono text-xs text-primary uppercase tracking-widest font-bold mb-3">Free profile check-up</div>
+                    <h2 className="hero-display text-2xl md:text-3xl font-bold text-white leading-tight mb-3">See what your Google listing is missing.</h2>
+                    <p className="font-sans text-on-surface-variant leading-relaxed mb-6">Create a free account and tell us your business. We go through your listing and your report lands in your dashboard, usually within 3 business days. No card needed.</p>
+                    <Link
+                      to={callLink}
+                      className="inline-flex items-center gap-2 px-6 py-4 bg-white text-background font-mono text-xs font-bold uppercase tracking-widest rounded-xl hover:bg-primary hover:text-on-primary transition-colors"
+                    >
+                      Get my free check-up <ArrowRight className="w-4 h-4" />
+                    </Link>
+                  </div>
+                  <div aria-hidden="true" className="bg-surface-container border border-white/10 rounded-2xl p-5 shadow-xl rotate-1">
+                    <div className="flex items-baseline justify-between mb-4">
+                      <span className="font-sans font-bold text-white text-sm">Corner Barbershop</span>
+                      <span className="font-mono text-[10px] uppercase tracking-widest text-on-surface-variant">Sample</span>
+                    </div>
+                    {[
+                      ["Hours & phone", "Complete", true],
+                      ["Photos", "4, last added 2023", false],
+                      ["Review replies", "12 of 58", false],
+                      ["Services listed", "None", false],
+                      ["Primary category", "Correct", true],
+                    ].map(([label, value, ok]) => (
+                      <div key={label as string} className="flex items-center justify-between gap-3 py-2.5 border-t border-white/5 text-sm font-sans">
+                        <span className="flex items-center gap-2 text-white">
+                          <span className={`w-1.5 h-1.5 rounded-full ${ok ? "bg-on-surface-variant/40" : "bg-primary"}`} />
+                          {label}
+                        </span>
+                        <span className={ok ? "text-on-surface-variant" : "text-white font-semibold"}>{value}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
             </motion.div>
 
             {/* What's Included */}
@@ -239,10 +280,10 @@ export default function ServiceDetail() {
             {/* Bottom CTA */}
             <div className="w-full text-center bg-surface-container border border-white/10 p-12 rounded-3xl relative overflow-hidden">
               <div className="absolute inset-0 bg-gradient-to-t from-primary/10 to-transparent -z-10" />
-              <h2 className="hero-display text-3xl md:text-4xl font-bold text-white mb-4">Ready to get started with {service.title}?</h2>
-              <p className="text-on-surface-variant font-sans mb-8 max-w-md mx-auto">Book a free call. We'll walk you through exactly what we'd do for your brand.</p>
-              <Link to="/contact" className="inline-block px-8 py-4 bg-white text-background font-mono text-xs font-bold uppercase tracking-widest hover:bg-primary hover:text-on-primary transition-colors duration-300 rounded">
-                Book a Free Strategy Call
+              <h2 className="hero-display text-3xl md:text-4xl font-bold text-white mb-4">{isGoogle ? "Get a free Google profile check-up" : `Ready to get started with ${service.title}?`}</h2>
+              <p className="text-on-surface-variant font-sans mb-8 max-w-md mx-auto">{isGoogle ? "We go through your Google listing and your report lands in your dashboard. Free, no card needed." : "Book a free call. We'll walk you through exactly what we'd do for your brand."}</p>
+              <Link to={callLink} className="inline-block px-8 py-4 bg-white text-background font-mono text-xs font-bold uppercase tracking-widest hover:bg-primary hover:text-on-primary transition-colors duration-300 rounded">
+                {isGoogle ? "Get My Free Check-Up" : "Book a Free Strategy Call"}
               </Link>
             </div>
 
@@ -342,10 +383,10 @@ export default function ServiceDetail() {
               </button>
 
               <Link
-                to="/contact"
+                to={callLink}
                 className="w-full block text-center py-3 bg-transparent border border-white/10 text-white font-mono text-xs font-bold uppercase tracking-widest hover:border-white/30 transition-colors rounded-xl"
               >
-                Book a Strategy Call
+                {isGoogle ? "Free Profile Check-Up First" : "Book a Strategy Call"}
               </Link>
 
               <div className="mt-5 flex items-center justify-center gap-2 text-xs text-on-surface-variant font-sans">

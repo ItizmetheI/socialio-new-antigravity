@@ -8,6 +8,7 @@ import ErrorBanner from "../components/ErrorBanner";
 import DeliverableList, { DELIVERABLES_BUCKET, storagePathFor } from "../components/DeliverableList";
 import { useAuth } from "../lib/auth/AuthContext";
 import SchedulePanel from "./SchedulePanel";
+import { FREE_CHECKUP } from "../data/services";
 import { REQUEST_STAGES } from "../lib/database.types";
 import { STAGE_STYLE } from "../components/workspace/stageStyle";
 import type { Request, Comment, Deliverable, RequestStage, CommentVisibility, Organization, Profile } from "../lib/database.types";
@@ -102,6 +103,13 @@ export default function RequestDetail({ id, onChanged }: { id: string; onChanged
     setActionError("");
     setRequest({ ...request, stage: newStage });
     onChanged?.();
+    // Free check-up handed over: email the client that it's ready.
+    if (request.title === FREE_CHECKUP.title && (newStage === "review" || newStage === "delivered")) {
+      const { data, error: mailError } = await supabase.functions.invoke<{ ok?: boolean }>("free-checkup", {
+        body: { action: "delivered", requestId: id },
+      });
+      if (mailError || !data?.ok) setActionError("Stage changed, but the \"check-up ready\" email to the client didn't send.");
+    }
   };
 
   const assign = async (assignee: string) => {

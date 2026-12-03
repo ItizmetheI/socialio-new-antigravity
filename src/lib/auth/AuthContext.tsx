@@ -28,7 +28,7 @@ interface AuthContextType {
   profile: Profile | null;
   isLoading: boolean;
   signIn: (email: string, password: string) => Promise<{ error: string | null; code?: string }>;
-  signUp: (email: string, password: string, fullName: string) => Promise<{ error: string | null; alreadyRegistered?: boolean }>;
+  signUp: (email: string, password: string, fullName: string, extra?: { free_checkup?: true }) => Promise<{ error: string | null; alreadyRegistered?: boolean }>;
   resendConfirmation: (email: string) => Promise<{ error: string | null }>;
   resetPasswordForEmail: (email: string) => Promise<{ error: string | null }>;
   signOut: () => Promise<void>;
@@ -143,7 +143,7 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
     return { error: authErrorMessage(error), code: error?.code };
   };
 
-  const signUp = async (email: string, password: string, fullName: string) => {
+  const signUp = async (email: string, password: string, fullName: string, extra?: { free_checkup?: true }) => {
     if (TEST_MODE) {
       return { error: "Signup isn't available in test mode." };
     }
@@ -156,7 +156,7 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
       password,
       // Confirmation link returns to the site they signed up on (must be in
       // Supabase Auth's redirect allow-list, else it falls back to Site URL).
-      options: { data: { full_name: fullName.trim() }, emailRedirectTo: `${window.location.origin}/app` },
+      options: { data: { full_name: fullName.trim(), ...extra }, emailRedirectTo: `${window.location.origin}/app` },
     });
     if (error) return { error: authErrorMessage(error), alreadyRegistered: false };
     // With email confirmation on, Supabase answers a sign-up for an email

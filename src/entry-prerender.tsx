@@ -33,6 +33,14 @@ export async function render(url: string): Promise<string> {
   // Content-Security-Policy (script-src 'self') blocks.
   await renderOnce(url);
   const html = await renderOnce(url);
-  // Anything inline left over would be blocked by the CSP anyway.
-  return html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/g, "");
+  return (
+    html
+      // Anything inline left over would be blocked by the CSP anyway.
+      .replace(/<script\b[^>]*>[\s\S]*?<\/script>/g, "")
+      // No video sources in the static copy: the browser would start
+      // downloading them, then the app replaces this markup and downloads
+      // every video again (doubled the home page to ~27 MB). Crawlers don't
+      // need them; posters and text stay.
+      .replace(/<video\b[^>]*>/g, (tag) => tag.replace(/\s(?:src|autoPlay|preload)="[^"]*"/g, "").replace(/^<video/, '<video preload="none"'))
+  );
 }

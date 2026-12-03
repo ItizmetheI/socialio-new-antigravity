@@ -5,7 +5,7 @@ import { useLenis } from "lenis/react";
 import { ArrowRight } from "lucide-react";
 import Magnetic from "./Magnetic";
 import { useScrollRange } from "../lib/useScrollRange";
-import { SHOWCASE_MP4S } from "../data/showcaseVideos";
+import { SHOWCASE_HERO_MP4S } from "../data/showcaseVideos";
 
 const WORD = "SCROLL";
 const FONT_FAMILY = '"Bricolage Grotesque", sans-serif';
@@ -20,7 +20,7 @@ const ZOOM_END = 0.85;
 // Letter shape is rasterized once at this multiple of display size.
 const MASK_RESOLUTION = 2;
 
-const CARDS = Object.values(SHOWCASE_MP4S).map((src, i) => ({
+const CARDS = SHOWCASE_HERO_MP4S.map((src, i) => ({
   src,
   className: [
     "left-[-14px] bottom-[5%] w-[88px] -rotate-6 md:left-[4%] md:top-[16%] md:bottom-auto md:w-[150px]",

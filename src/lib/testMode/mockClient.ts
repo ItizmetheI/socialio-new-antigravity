@@ -27,6 +27,7 @@ import { getStoredTestIdentityKey, TEST_IDENTITIES } from "./testAuth";
 import { demo, DEMO_LEADS, DEMO_NEWSLETTER, DEMO_SOCIAL_EVENTS, DEMO_SOCIAL_LOGINS, DEMO_SOCIAL_SECRETS, DEMO_STAFF_ACCOUNTS } from "./demoCompanies";
 import { planForSubscription } from "../subscriptionPlan";
 import { formatCents, formatDate } from "../format";
+import { FREE_CHECKUP } from "../../data/services";
 import type { ActivityEvent, Order, OrderItem, SocialLogin, SocialLoginEvent } from "../database.types";
 
 // Demo version of the manage-subscription Edge Function + its database
@@ -497,6 +498,37 @@ export const mockSupabaseClient = {
         const result = mockSocialAccess((options?.body ?? {}) as Record<string, unknown>);
         saveDemoSocial();
         return result;
+      }
+      if (name === "free-checkup") {
+        const body = (options?.body ?? {}) as { action?: string; business?: string; listing?: string };
+        if (body.action === "delivered") return { data: { ok: true }, error: null };
+        const key = getStoredTestIdentityKey();
+        const me = key ? TEST_IDENTITIES[key] : null;
+        if (!me?.orgId) return { data: null, error: { message: "Sign in as a demo client first." } };
+        const existing = mockRequests.find((r) => r.org_id === me.orgId && r.title === FREE_CHECKUP.title);
+        if (existing) return { data: { requestId: existing.id, existing: true }, error: null };
+        const now = new Date().toISOString();
+        const request = {
+          ...mockRequests[0],
+          id: nextId("req-checkup"),
+          org_id: me.orgId,
+          format: null,
+          platforms: [],
+          created_by: me.id,
+          title: FREE_CHECKUP.title,
+          service_type: FREE_CHECKUP.serviceId,
+          description: `Business: ${body.business ?? ""}
+Google listing: ${body.listing ?? ""}`,
+          stage: "requested" as const,
+          assigned_to: null,
+          due_date: null,
+          publish_at: null,
+          order_item_id: null,
+          created_at: now,
+          updated_at: now,
+        };
+        mockRequests.push(request);
+        return { data: { requestId: request.id }, error: null };
       }
       if (name === "manage-subscription") {
         return mockManageSubscription((options?.body ?? {}) as { subscriptionId?: string; action?: string });

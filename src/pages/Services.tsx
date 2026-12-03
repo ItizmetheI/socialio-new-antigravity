@@ -11,7 +11,8 @@ import {
   Video,
   Search,
   Link as LinkIcon,
-  Instagram
+  Instagram,
+  MapPin
 } from "lucide-react";
 import { servicesData } from "../data/services";
 import { motion } from "motion/react";
@@ -26,6 +27,7 @@ const iconMap: Record<string, any> = {
   "ugc-content": { icon: <Video className="w-6 h-6" /> },
   "seo-blog-posts": { icon: <Search className="w-6 h-6" /> },
   "seo-backlinks": { icon: <LinkIcon className="w-6 h-6" /> },
+  "google-business-profile": { icon: <MapPin className="w-6 h-6" /> },
 };
 
 export default function Services() {

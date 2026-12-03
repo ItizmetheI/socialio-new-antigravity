@@ -23,6 +23,7 @@ import { usePageMeta } from './seo/usePageMeta';
 const AuthShell = lazy(() => import('./components/AuthLayout').then((m) => ({ default: m.AuthShell })));
 const Login = lazy(() => import('./app/Login'));
 const Signup = lazy(() => import('./app/Signup'));
+const FreeCheckup = lazy(() => import('./app/FreeCheckup'));
 const ForgotPassword = lazy(() => import('./app/ForgotPassword'));
 const SetPassword = lazy(() => import('./lib/auth/SetPassword'));
 const Checkout = lazy(() => import('./checkout/Checkout'));
@@ -157,6 +158,7 @@ function DashboardRoutes() {
         </Route>
         <Route path="/app/reset-password" element={<SetPassword />} />
         <Route path="/set-password" element={<SetPassword />} />
+        <Route path="/app/free-checkup" element={<FreeCheckup />} />
         <Route path="/checkout" element={<Checkout />} />
         <Route path="/checkout/success" element={<CheckoutSuccess />} />
         <Route path="/app" element={<ClientLayout />}>

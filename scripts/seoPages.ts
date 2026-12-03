@@ -66,6 +66,7 @@ export function seoPages(): Plugin {
         const body = await render(page);
         if (body.length < 500) throw new Error(`seoPages: ${page} rendered almost nothing (${body.length} chars)`);
         if (/<script|hidden id="S:/.test(body)) throw new Error(`seoPages: ${page} has inline scripts or hidden blocks the CSP would break`);
+        if (/<video\b[^>]*\ssrc=/.test(body)) throw new Error(`seoPages: ${page} has a video source in the static copy (it would download twice)`);
         const html = template.replace(PLACEHOLDER, headTags(page)).replace(ROOT, `<div id="root">${body}</div>`);
         const file = page === "/" ? path.join(outDir, "index.html") : path.join(outDir, page.slice(1), "index.html");
         fs.mkdirSync(path.dirname(file), { recursive: true });

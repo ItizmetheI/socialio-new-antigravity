@@ -1,5 +1,7 @@
 import React, { useState, useEffect } from "react";
-import { Link, useLocation, useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate, useSearchParams } from "react-router-dom";
+import { FREE_CHECKUP } from "../data/services";
+import { hasCheckupIntent, setCheckupIntent } from "../lib/checkupIntent";
 import { useAuth } from "../lib/auth/AuthContext";
 import { useCart } from "../context/CartContext";
 import AuthLayout from "../components/AuthLayout";
@@ -21,9 +23,18 @@ export default function Login() {
   const [lockedFor, setLockedFor] = useState(0);
   const navigate = useNavigate();
   const location = useLocation();
+  const isCheckup = useSearchParams()[0].get("offer") === "free-checkup";
+  useEffect(() => {
+    if (isCheckup) setCheckupIntent();
+  }, [isCheckup]);
 
   useEffect(() => {
     if (isLoading || !session || !profile) return;
+    // Metadata keeps the intent forever, so only act on it before the account has a dashboard.
+    if (profile.role === "client" && (isCheckup || (!profile.org_id && hasCheckupIntent(session)))) {
+      navigate(FREE_CHECKUP.path, { replace: true });
+      return;
+    }
     // Signed in to finish buying: go straight back to checkout.
     if (profile.role === "client" && items.length > 0) {
       navigate("/checkout", { replace: true });
@@ -32,7 +43,7 @@ export default function Login() {
     const home = profile.role === "client" ? "/app" : "/ops";
     const from = (location.state as { from?: { pathname?: string } } | null)?.from?.pathname;
     navigate(from && from.startsWith(home) ? from : home, { replace: true });
-  }, [isLoading, session, profile, items.length, location.state, navigate]);
+  }, [isLoading, session, profile, items.length, location.state, navigate, isCheckup]);
 
   useEffect(() => {
     if (lockedFor <= 0) return;
@@ -151,7 +162,7 @@ export default function Login() {
 
       <p className="text-center text-on-surface-variant text-sm mt-8">
         Don&apos;t have an account?{" "}
-        <Link to="/app/signup" className="text-primary hover:underline">
+        <Link to={isCheckup ? "/app/signup?offer=free-checkup" : "/app/signup"} className="text-primary hover:underline">
           Create one
         </Link>
       </p>

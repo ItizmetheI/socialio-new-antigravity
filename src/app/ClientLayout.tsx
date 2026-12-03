@@ -8,6 +8,8 @@ import { useCart } from "../context/CartContext";
 import RequireRole from "../lib/auth/RequireRole";
 import { supabase } from "../lib/supabase";
 import type { Organization } from "../lib/database.types";
+import { FREE_CHECKUP } from "../data/services";
+import { hasCheckupIntent } from "../lib/checkupIntent";
 
 export type ClientOutletContext = {
   orgId: string;
@@ -26,6 +28,9 @@ const NAV_ITEMS: NavItem[] = [
 // to /checkout, which with an empty cart bounced again to the home page.
 function NoWorkspaceYet() {
   const { items } = useCart();
+  const { session } = useAuth();
+  // Signed up for the free check-up (e.g. via the confirmation email link).
+  if (hasCheckupIntent(session)) return <Navigate to={FREE_CHECKUP.path} replace />;
   if (items.length > 0) return <Navigate to="/checkout" replace />;
   return (
     <div className="min-h-screen bg-background">

@@ -1,12 +1,14 @@
 import React, { useState, useEffect } from "react";
 import PasswordInput from "../components/PasswordInput";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import AuthLayout from "../components/AuthLayout";
 import GoogleButton from "../components/GoogleButton";
 import Spinner from "../components/Spinner";
 import { useAuth } from "../lib/auth/AuthContext";
 import { useCart } from "../context/CartContext";
 import { PASSWORD_RULE, passwordProblem } from "../lib/auth/password";
+import { FREE_CHECKUP } from "../data/services";
+import { hasCheckupIntent, setCheckupIntent } from "../lib/checkupIntent";
 
 export default function Signup() {
   const { session, profile, isLoading, signUp, resendConfirmation } = useAuth();
@@ -20,11 +22,17 @@ export default function Signup() {
   const [alreadyRegistered, setAlreadyRegistered] = useState(false);
   const [resendState, setResendState] = useState<{ cooldown: number; message: string }>({ cooldown: 0, message: "" });
   const navigate = useNavigate();
+  // Came from "Get my free check-up": same sign-up, then straight to the form.
+  const isCheckup = useSearchParams()[0].get("offer") === "free-checkup";
+  useEffect(() => {
+    if (isCheckup) setCheckupIntent();
+  }, [isCheckup]);
 
   useEffect(() => {
     if (isLoading || !session || !profile) return;
-    navigate(items.length > 0 ? "/checkout" : profile.role === "client" ? "/app" : "/ops", { replace: true });
-  }, [isLoading, session, profile, items.length, navigate]);
+    const clientHome = isCheckup || (!profile.org_id && hasCheckupIntent(session)) ? FREE_CHECKUP.path : items.length > 0 ? "/checkout" : "/app";
+    navigate(profile.role === "client" ? clientHome : "/ops", { replace: true });
+  }, [isLoading, session, profile, items.length, navigate, isCheckup]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -39,7 +47,7 @@ export default function Signup() {
     }
     setError("");
     setIsSubmitting(true);
-    const { error: signUpError, alreadyRegistered: exists } = await signUp(email, password, fullName);
+    const { error: signUpError, alreadyRegistered: exists } = await signUp(email, password, fullName, isCheckup ? { free_checkup: true } : undefined);
     setIsSubmitting(false);
     if (signUpError) {
       setError(signUpError);
@@ -112,7 +120,7 @@ export default function Signup() {
           </h1>
           <p className="text-on-surface-variant">
             We sent a confirmation link to <span className="text-white font-bold">{email.trim()}</span>. Open it and
-            you&apos;ll be signed straight in{items.length > 0 ? " and taken to checkout" : ""}.
+            you&apos;ll be signed straight in{isCheckup ? " and taken to your free check-up" : items.length > 0 ? " and taken to checkout" : ""}.
           </p>
           <p className="text-sm text-on-surface-variant mt-4">Nothing after a few minutes? Check your spam folder, or send it again.</p>
           <button type="button" onClick={handleResend} disabled={resendState.cooldown > 0} className="btn-secondary w-full py-3.5 mt-6">
@@ -128,10 +136,12 @@ export default function Signup() {
     <AuthLayout>
         <div>
           <h1 className="hero-display font-bold text-3xl tracking-tight mb-2 text-white">
-            Create your <span className="italic text-primary">account.</span>
+            {isCheckup ? <>Get your free <span className="italic text-primary">check-up.</span></> : <>Create your <span className="italic text-primary">account.</span></>}
           </h1>
           <p className="text-on-surface-variant mb-8">
-            {items.length > 0 ? "One step before checkout." : "Content that stops the scroll, made for your brand."}
+            {isCheckup
+              ? "Create a free account. Your check-up and report live in your dashboard, and we email you when it's ready. No card needed."
+              : items.length > 0 ? "One step before checkout." : "Content that stops the scroll, made for your brand."}
           </p>
 
           <GoogleButton label="Sign up with Google" />
@@ -196,7 +206,7 @@ export default function Signup() {
 
         <p className="text-center text-on-surface-variant text-sm mt-8">
           Already have an account?{" "}
-          <Link to="/app/login" className="text-primary hover:underline">
+          <Link to={isCheckup ? "/app/login?offer=free-checkup" : "/app/login"} className="text-primary hover:underline">
             Sign in
           </Link>
         </p>

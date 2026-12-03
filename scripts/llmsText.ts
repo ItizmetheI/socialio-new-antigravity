@@ -13,8 +13,8 @@ const tiers = (s: (typeof servicesData)[number]) => s.sliderSteps.map((t) => `${
 
 const SUMMARY = `> Socialio is a productized content and social media marketing service for brands
 > across the United States. Instead of an agency retainer, clients pick fixed-price
-> monthly plans for social media posts, short-form video, UGC (creator videos), SEO blog
-> posts, backlinks and Instagram growth, buy online, and review and approve every piece
+> monthly plans for social media posts, short-form video, UGC (creator videos), Google
+> Business Profile management, SEO blog posts, backlinks and Instagram growth, buy online, and review and approve every piece
 > of work in their own client dashboard.`;
 
 const KEY_FACTS = `- Plans from ${money(lowest)}/month. Every price is published; no quotes or retainers.
@@ -26,7 +26,8 @@ const KEY_FACTS = `- Plans from ${money(lowest)}/month. Every price is published
 
 const GOOD_FIT = `- Small and mid-sized businesses that want consistent, on-brand content without hiring an in-house team or signing an agency retainer.
 - Brands that want fixed, published prices and one place to brief, review and approve work.
-- E-commerce brands, SaaS companies, local businesses, health and wellness brands, creators and agencies.`;
+- E-commerce brands, SaaS companies, local businesses, health and wellness brands, creators and agencies.
+- Local businesses whose customers find them on Google Maps (salons, clinics, trades, restaurants): the Google Business Profile plan (formerly called Google My Business, GMB) covers profile setup, weekly Google posts and photos, getting and replying to reviews, consistent name/address/phone across directories, and a monthly report of calls, direction requests and website clicks. A free Google profile check-up (free account, no card) is available at ${canonicalFor("/service/google-business-profile")}.`;
 
 export function llmsTxt(): string {
   return `# Socialio

@@ -14,6 +14,7 @@ import ResultsView from "../components/workspace/ResultsView";
 import { STAGE_STYLE } from "../components/workspace/stageStyle";
 import { computeLedger, loadLedgerData, type LedgerData } from "../components/workspace/LedgerData";
 import { REQUEST_STAGES } from "../lib/database.types";
+import { FREE_CHECKUP } from "../data/services";
 import type { ClientOnboarding, PerformanceReport, Plan, Proposal, Request } from "../lib/database.types";
 import type { ClientOutletContext } from "./ClientLayout";
 import NewRequestForm from "./NewRequestForm";
@@ -80,6 +81,15 @@ function BannerBox({ banner }: { banner: Banner }) {
       )}
     </div>
   );
+}
+
+// Free check-up accounts haven't bought anything, so the setup banner
+// ("tell us about your business so we can build your plan") doesn't apply.
+function checkupStep(checkup: Request): Banner {
+  if (checkup.stage === "review" || checkup.stage === "delivered") {
+    return { tone: "needs-you", text: "Your free Google profile check-up is ready.", action: { label: "See your check-up", to: `?item=${checkup.id}` } };
+  }
+  return { tone: "info", text: "We're going through your Google listing now. We'll email you when your check-up is ready, usually within 3 business days." };
 }
 
 const SETUP_STEPS = ["Tell us about your business", "Approve your plan", "We start making content"];
@@ -212,8 +222,10 @@ export default function DashboardHome() {
 
   const requests = data.ledger.requests;
   const byStage = (stage: Request["stage"]) => requests.filter((r) => r.stage === stage);
-  const banner = nextStep(data, byStage("review"));
   const ledgerLines = computeLedger(data.ledger);
+  const checkup = requests.find((r) => r.title === FREE_CHECKUP.title);
+  const isCheckupOnly = !!checkup && ledgerLines.length === 0 && !data.plan && !data.proposal;
+  const banner = isCheckupOnly ? checkupStep(checkup) : nextStep(data, byStage("review"));
   const hasWork = requests.length > 0 || ledgerLines.length > 0;
   const isOnboarded = data.onboarding?.status === "submitted" || data.onboarding?.status === "reviewed";
   const isPlanApproved = data.plan?.status === "approved" || (!data.plan && data.proposal?.status === "approved");
@@ -229,6 +241,7 @@ export default function DashboardHome() {
         description="Everything we're making for you, in one place."
         action={
           hasWork &&
+          !isCheckupOnly &&
           profile &&
           !isFormOpen && (
             <button type="button" onClick={() => setIsFormOpen(true)} className="btn-primary">
@@ -288,6 +301,17 @@ export default function DashboardHome() {
           ) : (
             <ContentCalendar requests={requests} linkFor={itemLink} />
           )}
+        </section>
+      )}
+
+      {isCheckupOnly && (
+        <section className="mb-14 flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-2xl border border-white/10 px-5 py-4">
+          <p className="text-sm text-on-surface-variant">
+            <span className="font-bold text-white">Want us to fix what we find?</span> The Google Business Profile plan covers setup, weekly posts, reviews and a monthly report.
+          </p>
+          <Link to="/service/google-business-profile" className="btn-secondary shrink-0 self-start sm:self-auto">
+            See the $99/month plan <ArrowRight className="w-4 h-4" />
+          </Link>
         </section>
       )}
 

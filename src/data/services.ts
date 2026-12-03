@@ -72,6 +72,27 @@ export const servicesData = [
     ]
   },
   {
+    id: "google-business-profile",
+    title: "Google Business Profile",
+    category: "Local SEO",
+    description: "Get found on Google Maps: profile setup, weekly posts, more reviews and a monthly report of calls and clicks.",
+    longDescription: "For salons, clinics, trades and restaurants, the Google Maps listing and its reviews are often what brings customers in. We set up and optimise your Google Business Profile (formerly Google My Business), keep it fresh every week, help you get more reviews and reply to every one, and send a one-page report each month showing the calls, direction requests and website clicks it brought you.",
+    sliderSteps: [
+      { label: "Monthly", amount: 1, price: 99 },
+    ],
+    features: ["Full profile setup and optimisation", "Weekly Google posts and fresh photos", "Review QR code and text link", "A written reply to every review", "Consistent name, address and phone across directories", "Monthly one-page results report"],
+    proofs: [
+      { value: "Weekly", label: "Google Posts & Photos", desc: "Fresh posts and photos on your listing every week. If you also have a social plan, we reuse that content." },
+      { value: "1 page", label: "Monthly Results Report", desc: "Calls, direction requests, website clicks and new reviews, compared with the month before." },
+    ],
+    process: [
+      { title: "Free Profile Check-Up", desc: "We audit your current listing and show you exactly what's missing before you pay anything." },
+      { title: "Setup & Optimisation", desc: "Categories, services, hours, description and photos are filled in and tuned so Google shows you for the right searches." },
+      { title: "Reviews & Weekly Updates", desc: "You get a simple QR code and text link to send customers for reviews. We reply to every review and post fresh updates and photos weekly." },
+      { title: "Monthly Report", desc: "A one-page report shows calls, direction requests, website clicks and new reviews, compared with the month before. We also keep your name, address and phone consistent across directories." },
+    ]
+  },
+  {
     id: "seo-blog-posts",
     title: "Blog Post",
     category: "SEO",
@@ -154,3 +175,12 @@ export const addOnsData = [
     description: "A deep-dive technical audit of your social profiles to uncover hidden growth blockers."
   }
 ];
+
+// Free Google profile check-up (owner's GBP brief): a signed-up visitor asks
+// for it, it lands in their dashboard as a request, staff deliver the audit.
+// The title is how the dashboard and the free-checkup function recognise it.
+export const FREE_CHECKUP = {
+  serviceId: "google-business-profile",
+  title: "Free Google profile check-up",
+  path: "/app/free-checkup",
+} as const;

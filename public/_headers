@@ -34,3 +34,8 @@
   X-Robots-Tag: noindex, nofollow
 /set-password
   X-Robots-Tag: noindex, nofollow
+
+# Showcase videos rarely change: let browsers keep them a week so return
+# visits don't re-download them (rename the file when replacing one).
+/videos/*
+  Cache-Control: public, max-age=604800
