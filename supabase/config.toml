@@ -26,3 +26,7 @@ verify_jwt = true
 [functions.free-checkup]
 # Free Google profile check-up: client files it, staff trigger the "ready" email.
 verify_jwt = true
+
+[functions.notify-team]
+# Called by pg_cron. Takes no input; can only send the team what is already due.
+verify_jwt = false
